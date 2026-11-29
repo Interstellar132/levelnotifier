@@ -124,8 +124,7 @@ async function getLatestLvl(playerID) {
         lvl.songName = lvl.officialSong?.name || 'N/A';
         lvl.songArtist = lvl.officialSong?.artist || 'N/A';
     }
-
-console.log(`checked ${lvl.creator}'s profile. last level: ${lvl.id}`)
+    
     return lvl;
 }
 
