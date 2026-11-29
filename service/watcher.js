@@ -263,7 +263,7 @@ async function checkPlayers(client) {
                 continue;
             }
 
-            if (tracker.lastLvlID >= lvl.id) {
+            if (lvl.id > tracker.lastLvlID) {
                 continue;
             }
 
