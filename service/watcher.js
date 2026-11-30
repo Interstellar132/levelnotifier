@@ -28,7 +28,7 @@ function parseLevelData(raw) {
     const officialSong = getOfficialSong(lvl['12']);
 
     return {
-        id: lvl['1'],
+        id: Number(lvl['1']),
         name: lvl['2'],
         description: lvl['3'] ? Buffer.from(lvl[3], 'base64').toString('utf8') : '',
         playerID: lvl['6'],
