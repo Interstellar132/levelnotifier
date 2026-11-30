@@ -69,7 +69,7 @@ client.on('interactionCreate', async interaction => {
                 return;
             }
 
-            await command.execute(interaction);
+            await command.execute(interaction, client);
             return;
         }
     } catch (error) {
