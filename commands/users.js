@@ -35,7 +35,7 @@ async execute(interaction) {
                 });
             }
 
-            const list = allProfileList.map(entry => `**${entry.accountName}** - Player ID: ${entry.playerID}, Account ID: ${entry.accountID}`).join('\n');
+            const list = allProfileList.map(entry => `**${entry.accountName}** - Account ID: ${entry.accountID}, Player ID: ${entry.playerID}`).join('\n');
             return interaction.reply({
                 content: `**__Profiles I'm watching__** \n${list}`,
                 ephemeral: true
