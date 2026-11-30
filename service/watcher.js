@@ -262,12 +262,12 @@ async function checkPlayers(client) {
                 continue;
             }
 
-            if (tracker.lastLvlID >= lvl.id) {
+            if (Number(tracker.lastLvlID) >= Number(lvl.id)) {
                 continue;
             }
 
             await sendLvl(client, playerID, lvl);
-            tracker.lastLvlID = lvl.id;
+            tracker.lastLvlID = Number(lvl.id);
 
             await tracker.save();
 
