@@ -301,4 +301,4 @@ function startEyes(client) {
     loopEyes(client);
 }
 
-module.exports = { startEyes };
+module.exports = { startEyes, checkPlayers };
