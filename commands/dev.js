@@ -1,5 +1,4 @@
 const { SlashCommandBuilder, PermissionFlagsBits, EmbedBuilder, AttachmentBuilder } = require('discord.js');
-const { execute } = require('./config');
 const guildConfig = require('../models/guildConfig');
 const tracker = require('../models/tracker');
 const userInfo = require('../models/userInfo');
