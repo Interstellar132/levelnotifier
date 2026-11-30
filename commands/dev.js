@@ -166,9 +166,13 @@ module.exports = {
     .addSubcommand(subcommand =>
         subcommand.setName('checkhealth')
         .setDescription('Check the bot\'s health.')
+    )
+    .addSubcommand(subcommand =>
+        subcommand.setName('runchecks')
+        .setDescription('Runs the check on everyone\'s profile.')
     ),
 
-async execute(interaction) {
+async execute(interaction, client) {
     const subcommand = interaction.options.getSubcommand();
 
     const devID = process.env.devID;
@@ -354,6 +358,24 @@ async execute(interaction) {
             return interaction.editReply({
                 embeds: [healthCard]
             });
+    }
+
+        if (subcommand === 'runchecks') {
+        await interaction.deferReply({ ephemeral: false });
+
+        try {
+            await checkPlayers(client);
+
+            return interaction.editReply({
+                content: `Checks ran.`
+            });
+
+        } catch(error) {
+            console.error('There was an error checking players', error);
+            return interaction.editReply({
+                content: `Failed to run check.`
+            });
+        }
     }
 }
 
