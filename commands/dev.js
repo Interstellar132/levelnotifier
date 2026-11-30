@@ -3,6 +3,7 @@ const { execute } = require('./config');
 const guildConfig = require('../models/guildConfig');
 const tracker = require('../models/tracker');
 const userInfo = require('../models/userInfo');
+const { checkPlayers } = require('../service/watcher');
 
 async function checkGDHealth() {
     const serverendpoint = 'https://www.boomlings.com/database/getGJLevels21.php';
