@@ -244,7 +244,7 @@ module.exports = {
         } catch (err) {
             console.error('there was an error with config setup', err);
             return interaction.reply({
-                content: `Failed to save settings. Please try again later. If the problem persists, contact Interstellar: interstellar_ca.`,
+                content: `Failed to save settings. Please try again later. If the problem persists, contact Interstellar.`,
                 ephemeral: true
             })
         }
