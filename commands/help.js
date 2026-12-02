@@ -3,7 +3,7 @@ const { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, ButtonBuilder, Butt
 module.exports = {
     data: new SlashCommandBuilder()
     .setName('help')
-    .setDescription('view command info'),
+    .setDescription('Command information.'),
 
 async execute(interaction) {
     const helpCard = new EmbedBuilder()
