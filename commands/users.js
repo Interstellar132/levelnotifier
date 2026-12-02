@@ -4,11 +4,11 @@ const userInfo = require('../models/userInfo');
 module.exports = {
     data: new SlashCommandBuilder()
     .setName('listusers')
-    .setDescription('All Geometry Dash accounts configured for this server.')
+    .setDescription('Geometry Dash profiles listed for this server.')
     .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
     .addSubcommand(subcommand =>
         subcommand.setName('all')
-        .setDescription('Lists all accounts.')
+        .setDescription('Lists all profiles.')
     )
      .addSubcommand(subcommand =>
          subcommand.setName('single')
@@ -37,7 +37,7 @@ async execute(interaction) {
 
             const list = allProfileList.map(entry => `**${entry.accountName}** - Account ID: ${entry.accountID}, Player ID: ${entry.playerID}`).join('\n');
             return interaction.reply({
-                content: `**__Profiles I'm watching__** \n${list}`,
+                content: `# Listed Profiles \n${list}`,
                 ephemeral: true
             });
         }
@@ -72,7 +72,7 @@ async execute(interaction) {
     } catch (err) {
         console.error('failed to list accounts', err)
         return interaction.reply({
-            content: `I have failed! :D`,
+            content: `Failed to list profile(s). If this persists, please contact Interstellar.`,
             ephemeral: true
         });
     }
