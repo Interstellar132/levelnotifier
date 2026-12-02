@@ -1,6 +1,7 @@
 const { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits, ChannelType } = require('discord.js');
 const guildConfig = require('../models/guildConfig');
 const userInfo = require('../models/userInfo');
+const bannedGuilds = require('../models/bannedGuilds');
 
 module.exports = {
     data: new SlashCommandBuilder()
@@ -66,6 +67,16 @@ module.exports = {
         try {
 
             if (subcommand === 'setup') {
+                const checkIfBanned = interaction.guild.id;
+                const isBanned = await bannedGuilds.findOne({ bannedGuildID: checkIfBanned });
+
+                if (isBanned) {
+                    return interaction.reply({
+                        content: `This server has been banned from Level Notifier. Contact Interstellar for more information.`,
+                        ephemeral: true
+                    });
+                }
+                
                 const channelID = interaction.options.getChannel('channel').id;
                 const channelName = interaction.options.getChannel('channel').name;
                 const role = interaction.options.getRole('role');
