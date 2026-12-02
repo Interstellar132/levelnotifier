@@ -2,6 +2,7 @@ const { SlashCommandBuilder, PermissionFlagsBits, EmbedBuilder, AttachmentBuilde
 const guildConfig = require('../models/guildConfig');
 const tracker = require('../models/tracker');
 const userInfo = require('../models/userInfo');
+const bannedGuilds = require('../models/bannedGuilds');
 const { checkPlayers } = require('../service/watcher');
 
 async function checkGDHealth() {
@@ -147,7 +148,7 @@ module.exports = {
         )
     )
     .addSubcommand(subcommand =>
-        subcommand.setName('database')
+        subcommand.setName('export')
         .setDescription('export db info')
         .addStringOption(option =>
             option.setName('type')
@@ -157,6 +158,29 @@ module.exports = {
                 { name: 'Guild Config', value: 'guildConfig' },
                 { name: 'User Info', value: 'userInfo' }
             )
+        )
+    )
+    .addSubcommand(subcommand =>
+        subcommand.setName('banguild')
+        .setDescription('ban a server from the bot')
+        .addStringOption(option =>
+            option.setName('guildid')
+            .setDescription('server to ban')
+            .setRequired(true)
+        )
+        .addStringOption(option =>
+            option.setName('reason')
+            .setDescription('why ban??')
+            .setRequired(true)
+        )
+    )
+    .addSubcommand(subcommand =>
+        subcommand.setName('unbanguild')
+        .setDescription('unban a server from the bot')
+        .addStringOption(option =>
+            option.setName('guildid')
+            .setDescription('server to unban')
+            .setRequired(true)
         )
     )
     .addSubcommand(subcommand =>
@@ -244,7 +268,7 @@ async execute(interaction, client) {
         });
     };
 
-    if (subcommand === 'database') {
+    if (subcommand === 'export') {
         const type = interaction.options.getString('type');
 
         let documents;
@@ -376,6 +400,48 @@ async execute(interaction, client) {
                 content: `Failed to run check.`
             });
         }
+    }
+    if (subcommand === 'banguild') {
+        const guildToBan = interaction.options.getString('guildid');
+        const exists = await bannedGuilds.findOne({ bannedGuildID: guildToBan });
+        const delConfig = await guildConfig.findOneAndDelete({ guildID: guildToBan });
+        const reasonForBan = interaction.options.getString('reason');
+
+        if (!delConfig) {
+            console.log(`Config not set up for guild ${guildToBan}. Continuing with the ban...`);
+        }
+
+        if (exists) {
+            return interaction.reply({
+                content: `This guild is already banned.`
+            });
+        }
+
+        const newEntry = new bannedGuilds({
+            bannedGuildID: guildToBan,
+            reason: reasonForBan
+        });
+
+        await newEntry.save();
+        return interaction.reply({
+            content: `Banned guild for ${reasonForBan}.`
+        });
+    }
+
+    if (subcommand === 'unbanguild') {
+        const bannedGuildID = interaction.options.getString('guildid');
+
+        const unbanGuild = await bannedGuilds.findOneAndDelete({ bannedGuildID });
+
+        if (!unbanGuild) {
+            return interaction.reply({
+                content: `This Guild has not been banned.`
+            });
+        }
+
+        return interaction.reply({
+            content: `This guild has been unbanned.`
+        });
     }
 }
 
