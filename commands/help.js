@@ -3,7 +3,7 @@ const { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, ButtonBuilder, Butt
 module.exports = {
     data: new SlashCommandBuilder()
     .setName('help')
-    .setDescription('Command information.'),
+    .setDescription('view command info'),
 
 async execute(interaction) {
     const helpCard = new EmbedBuilder()
@@ -24,6 +24,8 @@ async execute(interaction) {
         { name: '**Users**', value: "----------------", inline: false },
         { name: '``/listusers all``', value: "Lists every profile for a server", inline: true },
         { name: '``/listusers {user}``', value: "Lists a single profile.", inline: true },
+        { name: '**MISC.**', value: '----------------', inline: false },
+        { name: 'contact', value: 'Displays ways you can contact Interstellar.', inline: true },
         { name: '', value: "", inline: false },
         { name: '', value: "", inline: false },
         { name: '', value: 'Below shows how to add a user to the bot.', inline: false }
