@@ -89,7 +89,7 @@ module.exports = {
                     { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true }
                 )
                  return interaction.reply({
-                    content: `Server config settings saved.`,
+                    content: `Server settings saved.`,
                     ephemeral: true
                  })
             }
@@ -100,12 +100,12 @@ module.exports = {
 
                 if (!findSrvrConfig.length) {
                     await interaction.reply({
-                        content: `There is no config setup for this server.`,
+                        content: `Server settings not set up. Do \`/config setup\` to set the settings.`,
                         ephemeral: true
                     })
                 }
                 const configCard = findSrvrConfig.map(entry => new EmbedBuilder()
-            .setTitle(`${interaction.guild.name}'s config settings`)
+            .setTitle(`${interaction.guild.name}'s settings`)
             .setThumbnail(serverImage)
             .setColor('#1c99ff')
             .addFields(
@@ -114,7 +114,7 @@ module.exports = {
                 { name: 'Message', value: entry.message, inline: false }
             )
             .setFooter({
-                text: `Rerunning the config setup command overwrites these settings.`
+                text: `Rerun /config setup to change these settings.`
             })
             .setTimestamp());
 
@@ -244,7 +244,7 @@ module.exports = {
         } catch (err) {
             console.error('there was an error with config setup', err);
             return interaction.reply({
-                content: `Failed configuration.`,
+                content: `Failed to save settings. Please try again later. If the problem persists, contact Interstellar: interstellar_ca.`,
                 ephemeral: true
             })
         }
