@@ -8,7 +8,7 @@ module.exports = {
     async execute(interaction, client) {
         const devID = process.env.devID;
         const devInf = await client.users.fetch(devID);
-        const devPFP = devInf.displayAvatarURL({ size: 1024 });
+        const devPFP = devInf.displayAvatarURL({});
 
         const contactCard = new EmbedBuilder()
         .setTitle('Interstellar\'s contact information.')
