@@ -25,7 +25,7 @@ async execute(interaction) {
         { name: '``/listusers all``', value: "Lists every profile for a server", inline: true },
         { name: '``/listusers {user}``', value: "Lists a single profile.", inline: true },
         { name: '**MISC.**', value: '----------------', inline: false },
-        { name: 'contact', value: 'Displays ways you can contact Interstellar.', inline: true },
+        { name: 'contactinfo', value: 'Displays ways you can contact Interstellar.', inline: true },
         { name: '', value: "", inline: false },
         { name: '', value: "", inline: false },
         { name: '', value: 'Below shows how to add a user to the bot.', inline: false }
