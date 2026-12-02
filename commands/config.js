@@ -11,10 +11,10 @@ module.exports = {
     .addSubcommand(subcommand =>
         subcommand
         .setName('setup')
-        .setDescription('Set\'s this server config up.')
+        .setDescription('Change settings for this server.')
         .addChannelOption(option =>
             option.setName('channel')
-            .setDescription('Where the announcement gets sent to.')
+            .setDescription('The channel the announcement gets sent to.')
             .addChannelTypes(ChannelType.GuildText)
             .setRequired(true)
         )
@@ -31,12 +31,12 @@ module.exports = {
     .addSubcommand(subcommand =>
         subcommand
         .setName('view')
-        .setDescription('Views the current configuration for this server.')
+        .setDescription('View the current settings for this server.')
     )
     .addSubcommand(subcommand =>
         subcommand
         .setName('addprofile')
-        .setDescription('Adds an account.')
+        .setDescription('Adds a profile.')
         .addStringOption(option =>
             option.setName('username')
             .setDescription('The Geometry Dash Username.')
@@ -46,15 +46,15 @@ module.exports = {
     .addSubcommand(subcommand =>
         subcommand
         .setName('removeprofile')
-        .setDescription('Removes an account.')
+        .setDescription('Removes a profile.')
         .addStringOption(option =>
             option.setName('accountid')
-            .setDescription('Geometry Dash account id')
+            .setDescription('The Geometry Dash Account ID, different from Player ID.')
             .setRequired(true)
         )
         .addStringOption(option =>
             option.setName('playerid')
-            .setDescription('Geometry Dash player id')
+            .setDescription('The Geometry Dash Player ID, different from Account ID.')
             .setRequired(true)
         )
     ),
