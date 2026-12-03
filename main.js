@@ -5,7 +5,9 @@ const connectDB = require('./database');
 const { startEyes } = require('./service/watcher');
 
 const client = new Client({
-    intents:[]
+    intents:[
+        GatewayIntentBits.Guilds
+    ]
 });
 
 const token = process.env.discord_token;
