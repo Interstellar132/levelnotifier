@@ -40,7 +40,7 @@ async execute(interaction) {
         new ButtonBuilder()
             .setLabel('Add to Server')
             .setStyle(ButtonStyle.Link)
-            .setURL('https://discord.com/oauth2/authorize?client_id=1561229093184475176&permissions=8&integration_type=0&scope=bot')
+            .setURL('https://discord.com/oauth2/authorize?client_id=1561229093184475176&permissions=166912&integration_type=0&scope=bot')
     );
 
     try {
