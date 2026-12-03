@@ -4,14 +4,7 @@ const { Client, REST, Routes, GatewayIntentBits, Collection, ActivityType } = re
 const connectDB = require('./database');
 const { startEyes } = require('./service/watcher');
 
-const client = new Client({
-    intents: [
-        GatewayIntentBits.Guilds,
-        GatewayIntentBits.GuildMembers,
-        GatewayIntentBits.GuildMessages,
-        GatewayIntentBits.MessageContent
-    ]
-});
+const client = new Client({});
 
 const token = process.env.discord_token;
 const clientID = process.env.clientID;
