@@ -46,7 +46,7 @@ module.exports = {
     .addSubcommand(subcommand =>
         subcommand
         .setName('removeprofile')
-        .setDescription('Removes a profile.')
+        .setDescription('Removes a profile. Requires the Account and Player IDs.')
         .addStringOption(option =>
             option.setName('accountid')
             .setDescription('The Geometry Dash Account ID, different from Player ID.')
