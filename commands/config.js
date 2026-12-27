@@ -36,7 +36,7 @@ module.exports = {
     .addSubcommand(subcommand =>
         subcommand
         .setName('addprofile')
-        .setDescription('Adds a profile.')
+        .setDescription('Adds a profile. Not case sensitive. Must match Geometry Dash username.')
         .addStringOption(option =>
             option.setName('username')
             .setDescription('The Geometry Dash Username.')
