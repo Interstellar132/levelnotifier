@@ -11,7 +11,7 @@ async execute(interaction) {
     .setTitle('__Info__')
     .setThumbnail('https://i.ibb.co/tTPTSssr/questiomark.png')
     .setDescription('Sends a notification in your discord server that lets everyone know you finally made and uploaded a new level! (pretty neat i think)')
-    .setImage('https://cdn.discordapp.com/attachments/740038789812191292/1569517642925219891/levelnotifier.gif?ex=6af3beb6&is=6af26d36&hm=6f58309b378ac3fefb07d7fc06321d82a49cf45548c09ee666c8abb520e13758&')
+    .setImage('https://cdn.discordapp.com/attachments/740038789812191292/1586594972914688172/image.png?ex=6b31df37&is=6b308db7&hm=e5e6984e133c3f3dbf9f8d9cd3d84a7db51badd6e52a1ed277289bc8bef85de7&')
     .setColor('#ffc400')
     .addFields(
         { name: '**Config**', value: "----------------", inline: false },
