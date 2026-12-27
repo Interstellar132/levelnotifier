@@ -14,6 +14,9 @@ const token = process.env.discord_token;
 const clientID = process.env.clientID;
 const guildID = process.env.devServer;
 
+const banana = ('b' + 'a' + + 'a' + 'a').toLowerCase();
+console.log(banana);
+
 const globalCommands = [];
 const guildCommands = [];
 const commandFiles = fs.readdirSync('./commands').filter(file => file.endsWith('.js'));
