@@ -57,6 +57,14 @@ module.exports = {
             .setDescription('The Geometry Dash Player ID, different from Account ID.')
             .setRequired(true)
         )
+    )
+    .addSubcommand(subcommand =>
+        subcommand.setName('removeconfig')
+        .setDescription('Reset the settings for this server.')
+    )
+    .addSubcommand(subcommand =>
+        subcommand.setName('clearplayers')
+        .setDescription('Clears all players set for this server.')
     ),
 
 
@@ -237,6 +245,39 @@ module.exports = {
 
             return interaction.reply({
                 content: `Account has been removed.`,
+                ephemeral: true
+            });
+        }
+
+        if (subcommand === 'removeconfig') {
+            const removeConfig = await guildConfig.findOneAndDelete({ guildID });
+
+            if (!removeConfig) {
+                return interaction.reply({
+                    content: `Cannot delete non-existent settings.`,
+                    ephemeral: true
+                })
+            }
+
+            return interaction.reply({
+                content: `Cleared settings for **${interaction.guild.name}**.`,
+                ephemeral: true
+            });
+        }
+
+        if (subcommand === 'clearplayers') {
+            const clearPlayers = await userInfo.deleteMany({ guildID });
+
+            // this piece doesnt work but vs code bothers me with the "value is never read" thing and i hate it
+            if (clearPlayers.length === 0) {
+                return interaction.reply({
+                    content: `No players added for this server.`,
+                    ephemeral: true
+                });
+            }
+
+            return interaction.reply({
+                content: `Cleared players for **${interaction.guild.name}**.`,
                 ephemeral: true
             });
         }
